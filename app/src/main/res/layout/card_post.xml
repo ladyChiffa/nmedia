@@ -90,13 +90,13 @@
         app:barrierDirection="bottom"
         />
 
-    <ImageButton
+    <com.google.android.material.checkbox.MaterialCheckBox
         android:id="@+id/likes"
+        style="@style/Widget.AppTheme.LikeCheckBox"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:contentDescription="@string/likes"
-        android:src="@drawable/ic_like_24"
-        android:background="@android:color/transparent"
+        android:button="@drawable/ic_like_selector"
 
         app:layout_constraintTop_toTopOf="@+id/barrier_footer"
         app:layout_constraintStart_toStartOf="parent"
