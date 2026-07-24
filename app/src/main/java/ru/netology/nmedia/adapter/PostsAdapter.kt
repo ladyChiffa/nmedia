@@ -43,9 +43,9 @@ class PostViewHolder (private val binding: CardPostBinding,
             published.text = post.published
             content.text = post.content
             likes?.isChecked = post.likedByMe
-            qLikes?.text = formatCount(post.likes)
-            qShares.text = formatCount(post.shares)
-            qViews.text = formatCount(post.views)
+            likes?.text = formatCount(post.likes)
+            shares.text = formatCount(post.shares)
+            views.text = formatCount(post.views)
             likes?.setOnClickListener {
                 listener.onLike(post)
             }

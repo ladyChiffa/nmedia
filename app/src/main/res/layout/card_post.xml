@@ -90,77 +90,46 @@
         app:barrierDirection="bottom"
         />
 
-    <com.google.android.material.checkbox.MaterialCheckBox
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/likes"
-        style="@style/Widget.AppTheme.LikeCheckBox"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:contentDescription="@string/likes"
-        android:button="@drawable/ic_like_selector"
+
+        style="@style/Widget.AppTheme.LikeButton"
 
         app:layout_constraintTop_toTopOf="@+id/barrier_footer"
         app:layout_constraintStart_toStartOf="parent"
         android:layout_marginTop="@dimen/padding_global"
 
-        />
-    <TextView
-        android:id="@+id/q_likes"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-
-        app:layout_constraintTop_toTopOf="@id/likes"
-        app:layout_constraintBottom_toBottomOf="@id/likes"
-        app:layout_constraintStart_toEndOf="@id/likes"
-        android:layout_marginStart="@dimen/padding_self"
-
         tools:text="@sample/posts.json/data/likes"
         />
 
-    <ImageButton
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/shares"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:contentDescription="@string/shares"
-        android:src="@drawable/ic_share_24"
-        android:background="@android:color/transparent"
+
+        style="@style/Widget.AppTheme.StateButton"
+        app:icon="@drawable/ic_share_24"
 
         app:layout_constraintTop_toTopOf="@id/likes"
         app:layout_constraintBottom_toBottomOf="@id/likes"
-        app:layout_constraintStart_toEndOf="@id/q_likes"
+        app:layout_constraintStart_toEndOf="@id/likes"
         android:layout_marginStart="@dimen/padding_global"
-
-        />
-    <TextView
-        android:id="@+id/q_shares"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-
-        app:layout_constraintTop_toTopOf="@id/likes"
-        app:layout_constraintBottom_toBottomOf="@id/likes"
-        app:layout_constraintStart_toEndOf="@id/shares"
-        android:layout_marginStart="@dimen/padding_self"
 
         tools:text="@sample/posts.json/data/shares"
         />
 
-    <ImageButton
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/views"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:contentDescription="@string/views"
-        android:src="@drawable/ic_views_24"
-        android:background="@android:color/transparent"
 
-        app:layout_constraintTop_toTopOf="@+id/likes"
-        app:layout_constraintBottom_toBottomOf="@+id/likes"
-        app:layout_constraintEnd_toStartOf="@id/q_views"
-        android:layout_marginEnd="@dimen/padding_self"
-
-        />
-    <TextView
-        android:id="@+id/q_views"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        style="@style/Widget.AppTheme.StateButton"
+        app:icon="@drawable/ic_views_24"
 
         app:layout_constraintTop_toTopOf="@id/likes"
         app:layout_constraintBottom_toBottomOf="@id/likes"
