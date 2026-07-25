@@ -48,13 +48,14 @@
         tools:text="@sample/posts.json/data/published"
         />
 
-    <ImageButton
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/menu"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:contentDescription="@string/description_post_menu"
-        android:src="@drawable/baseline_more_vert_24"
-        android:background="@android:color/transparent"
+
+        style="@style/Widget.AppTheme.ContextMenuButton"
+        app:icon="@drawable/baseline_more_vert_24"
 
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
