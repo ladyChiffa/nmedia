@@ -42,10 +42,10 @@ class PostViewHolder (private val binding: CardPostBinding,
             author.text = post.author
             published.text = post.published
             content.text = post.content
-            likes?.setImageResource(if (post.likedByMe) R.drawable.ic_liked_24 else R.drawable.ic_like_24)
-            qLikes?.text = formatCount(post.likes)
-            qShares.text = formatCount(post.shares)
-            qViews.text = formatCount(post.views)
+            likes?.isChecked = post.likedByMe
+            likes?.text = formatCount(post.likes)
+            shares.text = formatCount(post.shares)
+            views.text = formatCount(post.views)
             likes?.setOnClickListener {
                 listener.onLike(post)
             }
