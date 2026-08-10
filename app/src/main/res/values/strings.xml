@@ -8,7 +8,10 @@
     <string name="views">Views</string>
     <string name="remove">Remove</string>
     <string name="edit">Edit</string>
-    <string name="content">Write something here...</string>
+    <string name="content">Write something here…</string>
     <string name="error_empty_post">Text is empty!</string>
     <string name="edit_header">Edit Message</string>
+    <string name="share_post">Share post</string>
+    <string name="error_empty_content">Content can\'t be empty</string>
+    <string name="description_post_save">Save</string>
 </resources>

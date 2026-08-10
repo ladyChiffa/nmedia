@@ -1,9 +1,11 @@
 package ru.netology.nmedia.activity
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.launch
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -35,15 +37,26 @@ class MainActivity : AppCompatActivity() {
         }
 
         val viewModel: PostViewModel by viewModels<PostViewModel>()
+        val newPostLauncher = registerForActivityResult(NewPostContract) { result ->
+            result ?: return@registerForActivityResult
+            viewModel.save(result)  // создание поста с полученным текстом
+        }
+
+
         val adapter = PostsAdapter(object : PostListener {
             override fun onLike(post: Post) = viewModel.likeById(post.id)
-            override fun onShare(post: Post) = viewModel.shareById(post.id)
-            override fun onRemove(post: Post) = viewModel.removeById(post.id)
-            override fun onEdit(post: Post) {
-                binding.editing.text = post.content
-                binding.group.visibility = View.VISIBLE
-                viewModel.edit(post)
+            override fun onShare(post: Post) {
+                // viewModel.shareById(post.id)
+                val intent = Intent().apply {
+                    action = Intent.ACTION_SEND
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_TEXT, post.content)
+                }
+
+                val intentChooser = Intent.createChooser(intent, getString(R.string.share_post))
+                startActivity(intentChooser)
             }
+            override fun onRemove(post: Post) = viewModel.removeById(post.id)
         })
 
         binding.list.adapter = adapter
@@ -51,32 +64,9 @@ class MainActivity : AppCompatActivity() {
         viewModel.data.observe(this) { posts ->
             adapter.submitList(posts)
         }
-        viewModel.edited.observe(this) { edited ->
-            if(edited.id != 0L) {
-                binding.content.setText(edited.content)
-                AndroidUtils.showKeyboard(binding.content)
-            }
-        }
 
-        binding.save.setOnClickListener {
-            val content = binding.content.text?.toString()
-            if (content.isNullOrBlank()) {
-                Toast.makeText(this, R.string.error_empty_post, Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-            viewModel.save(content)
-            binding.content.clearFocus()
-            binding.content.setText("")
-            binding.group.visibility = View.GONE
-            AndroidUtils.hideKeyboard(binding.content)
-        }
-
-        binding.cancelEdit.setOnClickListener {
-            binding.content.clearFocus()
-            binding.content.setText("")
-            binding.group.visibility = View.GONE
-            AndroidUtils.hideKeyboard(binding.content)
-            viewModel.dropEdit()
+        binding.add.setOnClickListener {
+            newPostLauncher.launch() // требует импорта функции-расширения, чтобы не передавать Unit
         }
     }
 }
