@@ -81,12 +81,40 @@
         android:autoLink="web"
         tools:text="@sample/posts.json/data/content"
         />
+    <androidx.constraintlayout.widget.Group
+        android:id="@+id/preview_video_group"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="visible"
+        app:constraint_referenced_ids="preview_video,preview_start"
+        />
+    <ImageView
+        android:id="@+id/preview_video"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:src="@mipmap/ic_banner_video"
+
+        app:layout_constraintTop_toBottomOf="@id/content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        />
+    <ImageView
+        android:id="@+id/preview_start"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:src="@drawable/play_128x128"
+
+        app:layout_constraintTop_toTopOf="@id/preview_video"
+        app:layout_constraintBottom_toBottomOf="@id/preview_video"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        />
 
     <androidx.constraintlayout.widget.Barrier
         android:id="@+id/barrier_footer"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:constraint_referenced_ids="content"
+        app:constraint_referenced_ids="content,preview_video"
         app:barrierDirection="bottom"
         />
 

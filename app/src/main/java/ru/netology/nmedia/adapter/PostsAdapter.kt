@@ -1,6 +1,10 @@
 package ru.netology.nmedia.adapter
 
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import android.widget.PopupMenu
 import androidx.recyclerview.widget.DiffUtil
@@ -9,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView
 import ru.netology.nmedia.R
 import ru.netology.nmedia.databinding.CardPostBinding
 import ru.netology.nmedia.dto.Post
+import androidx.core.net.toUri
 
 interface PostListener {
     fun onLike(post: Post) {}
@@ -46,6 +51,7 @@ class PostViewHolder (private val binding: CardPostBinding,
             likes?.text = formatCount(post.likes)
             shares.text = formatCount(post.shares)
             views.text = formatCount(post.views)
+            previewVideoGroup?.visibility = if (post.video.isNullOrBlank()) { View.GONE } else { View.VISIBLE }
             likes?.setOnClickListener {
                 listener.onLike(post)
             }
@@ -70,7 +76,22 @@ class PostViewHolder (private val binding: CardPostBinding,
                     }
                 }.show() // и не забываем после настройки меню показать
             }
+            previewVideo?.setOnClickListener {
+                sendVideoIntent(it.context, post)
+            }
+            previewStart?.setOnClickListener {
+                sendVideoIntent(it.context, post)
+            }
         }
+    }
+
+    fun sendVideoIntent (context: Context, post: Post) {
+        val intent = Intent(
+            Intent.ACTION_VIEW,
+            Uri.parse(post.video)
+        )
+
+        context.startActivity(intent)
     }
 
     fun formatCount(count: Int) : String {
