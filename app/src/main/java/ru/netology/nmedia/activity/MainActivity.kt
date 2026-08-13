@@ -2,10 +2,7 @@ package ru.netology.nmedia.activity
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.View
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.result.launch
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -15,7 +12,6 @@ import ru.netology.nmedia.adapter.PostsAdapter
 import ru.netology.nmedia.adapter.PostListener
 import ru.netology.nmedia.databinding.ActivityMainBinding
 import ru.netology.nmedia.dto.Post
-import ru.netology.nmedia.util.AndroidUtils
 import ru.netology.nmedia.viewmodel.PostViewModel
 
 class MainActivity : AppCompatActivity() {
@@ -38,7 +34,10 @@ class MainActivity : AppCompatActivity() {
 
         val viewModel: PostViewModel by viewModels<PostViewModel>()
         val newPostLauncher = registerForActivityResult(NewPostContract) { result ->
-            result ?: return@registerForActivityResult
+            if (result == null){
+                viewModel.dropEdit()
+                return@registerForActivityResult
+            }
             viewModel.save(result)  // создание поста с полученным текстом
         }
 
@@ -57,6 +56,10 @@ class MainActivity : AppCompatActivity() {
                 startActivity(intentChooser)
             }
             override fun onRemove(post: Post) = viewModel.removeById(post.id)
+            override fun onEdit(post: Post) {
+                viewModel.edit(post)
+                newPostLauncher.launch(post.content)
+            }
         })
 
         binding.list.adapter = adapter
@@ -66,7 +69,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.add.setOnClickListener {
-            newPostLauncher.launch() // требует импорта функции-расширения, чтобы не передавать Unit
+            newPostLauncher.launch(null) // требует импорта функции-расширения, чтобы не передавать Unit
         }
     }
 }

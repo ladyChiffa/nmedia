@@ -6,13 +6,9 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContract
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import ru.netology.nmedia.R
-import ru.netology.nmedia.activity.NewPostActivity.Companion.KEY_POST_TEXT
-import ru.netology.nmedia.databinding.ActivityIntentHandlerBinding
 import ru.netology.nmedia.databinding.ActivityNewPostBinding
 
 class NewPostActivity : AppCompatActivity() {
@@ -35,6 +31,8 @@ class NewPostActivity : AppCompatActivity() {
             insets
         }
 
+        binding.edit.setText(intent?.getStringExtra(KEY_POST_TEXT))
+
         binding.ok.setOnClickListener {
             if (binding.edit.text.isNullOrBlank()) {
                 setResult(Activity.RESULT_CANCELED)
@@ -50,13 +48,16 @@ class NewPostActivity : AppCompatActivity() {
 
     companion object {
         val KEY_POST_TEXT = "post_text"
-
     }
 }
 
-object NewPostContract : ActivityResultContract<Unit, String?> () {
-    override fun createIntent(context: Context, input: Unit): Intent =
-        Intent(context, NewPostActivity::class.java)
+// можно ли делать 2 контракта на одну новую активити
+// - например, один на создание, второй на редактирование?
+object NewPostContract : ActivityResultContract<String?, String?> () {
+    override fun createIntent(context: Context, input: String?): Intent =
+        Intent(context, NewPostActivity::class.java).apply {
+            putExtra(NewPostActivity.KEY_POST_TEXT, input)
+        }
 
     override fun parseResult(resultCode: Int, intent: Intent?): String? =
         if (resultCode == Activity.RESULT_OK) {
