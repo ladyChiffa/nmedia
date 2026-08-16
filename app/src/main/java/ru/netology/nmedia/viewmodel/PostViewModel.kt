@@ -6,13 +6,14 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import ru.netology.nmedia.dto.Post
 import ru.netology.nmedia.repository.PostRepository
+import ru.netology.nmedia.repository.PostRepositoryFile
 import ru.netology.nmedia.repository.PostRepositoryImpl
 import ru.netology.nmedia.repository.PostRepositorySharedPrefs
 
 private val emptyPost = Post(id = 0, author = "", content = "", published = "")
 
 class PostViewModel (application: Application) : AndroidViewModel(application) {
-    private val repository: PostRepository = PostRepositorySharedPrefs(application)
+    private val repository: PostRepository = PostRepositoryFile(application)
     val data = repository.getAll()
     val edited = MutableLiveData<Post>(emptyPost)
 
